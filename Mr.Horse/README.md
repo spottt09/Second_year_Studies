@@ -98,3 +98,12 @@ python rag.py
 | Number of retrieved chunks  | `search_knowledge()` in `rag.py` | 3                |
 
 If you change the embedding model, chunk size or overlap, delete the `chromadb` folder. Unchanged files are not re-indexed otherwise.
+
+## Lessons Learned
+
+- **RAG basics:** A small local model can answer from my own notes if the relevant chunks are retrieved and added to the prompt, with no retraining.
+- **Chunking:** Splitting notes into overlapping chunks helps keep ideas from being cut off at chunk boundaries.
+- **Avoiding repeat work:** Hashing each file means only new or changed notes are embedded again.
+- **Safer updates:** Creating new embeddings before deleting old ones keeps the existing data if embedding fails.
+- **Managing context:** Saving only the plain question in history, and sending only recent exchanges, keeps the prompt from growing endlessly.
+- **Running models locally:** Context size and reply length have to be balanced against hardware limits and response quality.
